@@ -59,6 +59,7 @@ export interface ProjectCaseStudy {
   pathLabel: string;
   problem: string;
   whatIBuilt: string;
+  architecture?: string[];
   role: string;
   results: string[];
 }
@@ -74,9 +75,7 @@ export interface Project {
   github: string | 'private';
   liveUrl?: string;
   demoTitle: string;
-  previewImage: string;
-  previewVideo?: string;
-  previewAlt: string;
+  highlights: string[];
   caseStudy: ProjectCaseStudy;
 }
 
@@ -211,12 +210,12 @@ export const content = {
       index: '01',
       word: 'THINK',
       label: '01 / START WITH THE PROBLEM',
-      line: 'Scam messages, cheating in online exams, students who need real support. Real problems first.',
+      line: 'Manual IT tracking, phishing emails, and user workflows that deserve automation. Real problems first.',
       images: [
         '/images/ach-3.webp',
-        '/images/proj-1.webp',
         '/images/ach-1.webp',
-        '/images/proj-5.webp',
+        '/images/ach-2.webp',
+        '/images/ach-3.webp',
       ],
     },
     {
@@ -224,12 +223,12 @@ export const content = {
       index: '02',
       word: 'BUILD',
       label: '02 / MODEL, API, INTERFACE',
-      line: 'Fine-tune the model, wire the backend, design the screen: DistilBERT, Gemini, FastAPI, Django, React.',
+      line: 'Architect the backend, design the database, ship the interface: Python, Flask, MySQL, spaCy, React, TypeScript.',
       images: [
-        '/images/proj-2.webp',
-        '/images/proj-4.webp',
-        '/images/proj-3.webp',
-        '/images/proj-1.webp',
+        '/images/ach-1.webp',
+        '/images/ach-3.webp',
+        '/images/ach-2.webp',
+        '/images/ach-1.webp',
       ],
     },
     {
@@ -237,12 +236,12 @@ export const content = {
       index: '03',
       word: 'SHIP',
       label: '03 / DEMO, TEST, PRESENT',
-      line: 'Demo it, stress-test it, pitch it clearly. Three hackathon podiums and finalists in 2026.',
+      line: 'Document it clearly, publish to GitHub, and keep iterating on real feedback.',
       images: [
         '/images/ach-1.webp',
         '/images/ach-2.webp',
-        '/images/proj-3.webp',
         '/images/ach-3.webp',
+        '/images/ach-1.webp',
       ],
     },
   ] as StoryStep[],
@@ -269,11 +268,6 @@ export const content = {
           alt: 'Developers collaborating with laptops late at night during hackathon',
         },
         {
-          src: '/images/proj-1.webp',
-          caption: 'The shipped risk-scoring interface reviewed by judges during the Q&A round.',
-          alt: 'Dark mode AI risk detector dashboard interface',
-        },
-        {
           src: '/images/ach-2.webp',
           caption: 'Finalist recognition awarded among the top 10 national teams.',
           alt: 'Award trophy and certificate under warm crimson spotlight',
@@ -292,11 +286,6 @@ export const content = {
           src: '/images/ach-2.webp',
           caption: 'Runner-up trophy from the IASF 2026 jury panel.',
           alt: 'Sleek winner trophy on matte dark table',
-        },
-        {
-          src: '/images/proj-2.webp',
-          caption: 'Live gaze and anomaly timeline built for zero-lag proctor review.',
-          alt: 'Online exam proctoring AI dashboard with analytics',
         },
         {
           src: '/images/ach-1.webp',
@@ -318,157 +307,125 @@ export const content = {
           caption: 'Collaborating across timezones to ship evaluation benchmarks before deadline.',
           alt: 'Developers working together at laptops in dark lit room',
         },
-        {
-          src: '/images/proj-5.webp',
-          caption: 'Knowledge graph retrieval layer tracing every answer back to its source paragraph.',
-          alt: 'Knowledge graph RAG search interface with glowing red nodes',
-        },
-        {
-          src: '/images/proj-3.webp',
-          caption: 'Voice-first study session workspace built with React and Web Audio.',
-          alt: 'Minimalist AI voice assistant interface',
-        },
       ],
     },
   ] as Achievement[],
 
-  projectsSubtitle: 'AI products built at national and international hackathons — focused on real utility and clean execution.',
-  projectsMeta: '5 PROJECTS · 3 AWARDS',
+  projectsSubtitle:
+    'Selected open-source builds directly from my GitHub repositories — documented with real architecture and features.',
+  projectsMeta: '3 PROJECTS · GITHUB',
 
   projects: [
     {
-      id: 'shieldguard',
+      id: 'automated-it-helpdesk',
       index: '01',
-      badge: 'TOP 10 · AGENTIC AI',
-      name: 'SHIELDGUARD',
-      subtitle: 'AI Cyber-Safety & Scam Detection Platform',
+      badge: 'FULL-STACK · PYTHON',
+      name: 'AUTOMATED IT HELPDESK',
+      subtitle: 'IT Helpdesk Ticket Management System',
       description:
-        'A real-time analyzer that classifies phishing SMS, malicious links, and social-engineering scripts using a fine-tuned DistilBERT model paired with explainable risk signals.',
-      tech: ['Python', 'DistilBERT', 'FastAPI', 'React', 'Tailwind'],
-      github: 'https://github.com/yourhandle/shieldguard', // TODO: Replace or set to 'private'
-      liveUrl: 'https://yourname.vercel.app', // TODO: Replace
-      demoTitle: 'shieldguard · demo',
-      previewImage: '/images/proj-1.webp',
-      previewAlt: 'ShieldGuard dark mode scam detection dashboard',
+        'A full-stack web-based IT support ticketing system built for small organizations to manage IT complaints efficiently — replacing manual email and spreadsheet tracking with an automated, role-based workflow.',
+      tech: ['Python', 'Flask 3.0', 'MySQL / MariaDB', 'HTML / CSS', 'Jinja2', 'Werkzeug'],
+      github: 'https://github.com/PRAVEEN-STACKS/Automated-IT-Helpdesk',
+      demoTitle: 'automated-it-helpdesk · repo',
+      highlights: [
+        'User authentication with Werkzeug password hashing and Flask session management',
+        'Keyword-based auto-responses for network, password, hardware, software, and email tickets',
+        'Real-time status workflow (Open → In Progress → Resolved → Closed) with comments thread',
+        'Role-based User & Admin dashboards with priority, status, and category filters plus staff assignment',
+      ],
       caseStudy: {
-        pathLabel: '01 / AI CYBER-SAFETY PLATFORM',
+        pathLabel: '01 / IT SUPPORT TICKETING SYSTEM',
         problem:
-          'Everyday users struggle to spot sophisticated phishing messages and fake payment alerts before clicking, especially on mobile messaging apps.',
+          'Small IT teams often struggle to track and manage employee complaints manually through emails or spreadsheets, leading to missed follow-ups and slow turnaround.',
         whatIBuilt:
-          'Trained a lightweight DistilBERT classifier on curated scam/ham datasets, wrapped it in a sub-150ms FastAPI service with URL heuristics, and crafted a clean React triage dashboard that explains exactly why a message was flagged.',
-        role: 'Led ML fine-tuning, API architecture, and the live frontend demo interface.',
+          'A structured Flask and MySQL/MariaDB ticketing platform where employees submit and track tickets, receive instant keyword-matched auto-responses, and communicate in per-ticket comment threads while IT admins filter, assign, and resolve issues from a central dashboard.',
+        architecture: [
+          'app.py — Flask backend handling authentication, routes, ticket lifecycle, and keyword auto-responses',
+          'schema.sql — MySQL/MariaDB database schema with seed data',
+          'templates/ — Jinja2 views (login, register, dashboard, submit, ticket detail, admin panel)',
+          'static/ — Dark-theme stylesheet and client-side flash message handling',
+        ],
+        role: 'Built and published the full-stack repository including Flask backend, database schema, role-based templates, and documentation.',
         results: [
-          'Finished Top 10 out of hundreds of teams at the Agentic AI National Hackathon.',
-          'Achieved strong precision/recall balance on unseen Indian UPI & SMS scam templates.',
-          'Delivered human-readable risk highlights with under 150ms median inference latency.',
+          'Instant automated replies mapped to common issue keywords (network, password, hardware, software, email) with a 4-hour default SLA message.',
+          'Role-separated User and Admin dashboards with ticket assignment and multi-criteria filtering.',
+          'Hashed passwords via Werkzeug and session-managed authentication.',
         ],
       },
     },
     {
-      id: 'proctoriq',
+      id: 'numo-ai',
       index: '02',
-      badge: 'RUNNER-UP · IASF',
-      name: 'PROCTORIQ',
-      subtitle: 'Privacy-First Online Exam Integrity System',
+      badge: 'TYPESCRIPT · REACT',
+      name: 'NUMO.AI',
+      subtitle: 'Talent, Job Board & Skill Assessment Platform',
       description:
-        'An intelligent monitoring suite that detects tab switches, anomalous gaze patterns, and multi-face events without storing raw student video streams.',
-      tech: ['Python', 'OpenCV', 'Django', 'React', 'PostgreSQL'],
-      github: 'private',
-      demoTitle: 'proctoriq · live',
-      previewImage: '/images/proj-2.webp',
-      previewAlt: 'ProctorIQ exam integrity analytics dashboard',
+        'A TypeScript and React web application structured around feature modules for authentication, dashboards, job listings, job posting, user profiles, and skill assessments — backed by Supabase and React Query.',
+      tech: ['TypeScript', 'React 18', 'Vite', 'Tailwind CSS', 'Supabase', 'React Query', 'Radix UI'],
+      github: 'https://github.com/PRAVEEN-STACKS/numo.ai',
+      demoTitle: 'numo.ai · repo',
+      highlights: [
+        'Feature-based architecture: auth, dashboard, jobs, landing, and profile modules',
+        'Dedicated views for Job Board, Post Job, Skill Assessment, Profile, and Client Login',
+        'Built with Supabase client integration, React Router, TanStack Query, and Zod validation',
+        'Styled with Tailwind CSS, Radix UI primitives, Framer Motion transitions, and Recharts visualizations',
+      ],
       caseStudy: {
-        pathLabel: '02 / EXAM INTEGRITY ANALYTICS',
+        pathLabel: '02 / WEB APPLICATION',
         problem:
-          'Remote exams suffer from cheating, yet traditional proctoring tools feel intrusive and generate noisy false-positive alerts that overwhelm faculty reviewers.',
+          'This repository implements a unified front-end platform bringing together user onboarding, client access, skill assessments, and job board workflows in a single structured codebase.',
         whatIBuilt:
-          'Engineered an edge-computed vision pipeline that converts video signals into lightweight timestamped events only, surfaced in a sleek proctor review timeline with severity clustering.',
-        role: 'Built the computer vision scoring engine, Django REST endpoints, and analytics UI.',
+          'A modular Vite + React + TypeScript application organized into feature directories (auth, dashboard, jobs, landing, profile) with Supabase integration, client-side routing, form validation (react-hook-form + Zod), splash screen experience, and Vitest test configuration.',
+        architecture: [
+          'src/features/auth/ — Authentication page and flows (/auth)',
+          'src/features/dashboard/ — Main dashboard view (/dashboard)',
+          'src/features/jobs/ — Job Board (/jobs) and Post Job (/post-job) views',
+          'src/features/profile/ — User Profile (/profile) and Skill Assessment (/skill-assessment)',
+          'src/pages/ClientLogin.tsx — Dedicated client login route (/client-login)',
+        ],
+        role: 'Repository owner and contributor managing the TypeScript React codebase and deployment config (Netlify/Vite).',
         results: [
-          'Won 2nd Place (Runner-up) at IASF Innovation Summit 2026.',
-          'Cut manual reviewer workload by grouping transient alerts into clear incident cards.',
-          'Designed with zero raw-video retention to respect student privacy.',
+          'Clean route structure covering Landing, Auth, Client Login, Dashboard, Jobs, Post Job, Profile, and Skill Assessment.',
+          'Includes Vitest, ESLint, and TypeScript configuration for maintainable development.',
+          'Note: The GitHub README for numo.ai is currently empty — details above are drawn directly from its repository source, package.json, and routing.',
         ],
       },
     },
     {
-      id: 'studyvoice',
+      id: 'phishing-email-analyzer',
       index: '03',
-      badge: 'TOP 100 · GLOBAL',
-      name: 'STUDYVOICE',
-      subtitle: 'Conversational AI Mentor & Revision Copilot',
+      badge: 'SECURITY · PYTHON',
+      name: 'PHISHING EMAIL DETECTION',
+      subtitle: 'Multi-Layer Email Analyzer & PDF Risk Reporter',
       description:
-        'A voice-friendly study companion that turns lecture notes into interactive quizzes, concise explanations, and spaced-repetition summaries.',
-      tech: ['TypeScript', 'React', 'Gemini API', 'FastAPI', 'Web Audio'],
-      github: 'https://github.com/yourhandle/studyvoice', // TODO: Replace
-      demoTitle: 'studyvoice · studio',
-      previewImage: '/images/proj-3.webp',
-      previewAlt: 'StudyVoice minimalist waveform and chat workspace',
+        'A Python analysis tool that inspects raw .eml or .txt files across three independent stages — content, URLs, and sender identity — combining weighted signals into a 0–100 risk score and a structured PDF report.',
+      tech: ['Python', 'spaCy', 'Regex', 'Pandas', 'ReportLab', 'Tkinter', 'chardet'],
+      github: 'https://github.com/PRAVEEN-STACKS/Phishing-Email-Analyzer',
+      demoTitle: 'phishing-email-analyzer · repo',
+      highlights: [
+        'Three stateless analyzers running independently: content, URL, and sender identity',
+        'Weighted risk scorer bucketed into LOW, MEDIUM, or HIGH (0–100) — strong signals outweigh weak ones',
+        'spaCy NER entity extraction plus detection for typosquatting, IP URLs, obfuscation, and brand mismatch',
+        'Both CLI (main.py) and native Tkinter desktop GUI (gui.py) generating structured ReportLab PDF reports',
+      ],
       caseStudy: {
-        pathLabel: '03 / AI LEARNING COPILOT',
+        pathLabel: '03 / CYBERSECURITY ANALYZER',
         problem:
-          'Students drown in dense PDFs before exams and rarely get immediate, step-by-step explanations tailored to the specific syllabus they are studying.',
+          'Single-heuristic spam filters either miss sophisticated impersonation or flag legitimate urgent emails without explaining why a message looks suspicious.',
         whatIBuilt:
-          'Created a grounded voice-and-text study studio with instant note chunking, adaptive follow-up questions, and clean visual waveforms so learners can revise hands-free.',
-        role: 'Solo full-stack builder — UX, prompt orchestration, streaming responses, and deployment.',
-        results: [
-          'Shortlisted in the Top 100 submissions at the Global AI Builder Challenge.',
-          'Tested by peer study groups for DSA and operating systems exam prep.',
-          'Reduced revision lookup friction with source-anchored answers.',
+          'A modular, explainable Python pipeline that parses raw email headers and bodies, executes independent content, URL, and sender analyzers, aggregates categorized flags in a decoupled risk scorer, and compiles every finding into a readable phishing_report.pdf.',
+        architecture: [
+          'loader.py — Parses MIME headers/body and detects character encoding via chardet',
+          'content_analyzer.py — Urgency patterns, sensitive data requests, brand impersonation & spaCy NER',
+          'url_analyzer.py — Raw IP links, excessive subdomains, encoded obfuscation & suspicious TLDs',
+          'sender_analyzer.py — Typosquatted domains, free-email spoofing & brand-domain mismatch checks',
+          'risk_scorer.py → report_generator.py — Weighted flag scoring and styled ReportLab PDF export',
         ],
-      },
-    },
-    {
-      id: 'pulseml',
-      index: '04',
-      badge: 'OPEN SOURCE',
-      name: 'PULSEML',
-      subtitle: 'Lightweight Model Drift & Latency Monitor',
-      description:
-        'A clean observability dashboard for small ML teams tracking prediction latency, token usage, and input distribution shifts in production.',
-      tech: ['Python', 'FastAPI', 'React', 'Docker', 'SQLite'],
-      github: 'https://github.com/yourhandle/pulseml', // TODO: Replace
-      demoTitle: 'pulseml · monitor',
-      previewImage: '/images/proj-4.webp',
-      previewAlt: 'PulseML red-accented latency and data drift dashboard',
-      caseStudy: {
-        pathLabel: '04 / ML OBSERVABILITY',
-        problem:
-          'Student and hackathon ML projects break silently once deployed because setting up heavy enterprise observability stacks takes longer than building the model.',
-        whatIBuilt:
-          'A drop-in Python middleware and dark-mode React dashboard that captures latency percentiles, error spikes, and feature drift in a single Docker container.',
-        role: 'Designed the SDK middleware, time-series aggregation API, and dashboard UI.',
+        role: 'Designed and implemented the modular analyzer pipeline, risk scoring weights, CLI, Tkinter GUI, and PDF reporting.',
         results: [
-          'Zero-config setup under 2 minutes via a single Docker Compose command.',
-          'Tracks p50/p95/p99 latency and rolling payload anomaly scores.',
-          'Powers telemetry for my own deployed AI prototypes.',
-        ],
-      },
-    },
-    {
-      id: 'nexus-rag',
-      index: '05',
-      badge: 'RESEARCH BUILD',
-      name: 'NEXUS RAG',
-      subtitle: 'Visual Knowledge Graph & Document Search',
-      description:
-        'Semantic search over research papers and engineering docs that visualizes entity relationships as an interactive dark-canvas knowledge graph.',
-      tech: ['Python', 'Embeddings', 'React', 'Three.js', 'Vector DB'],
-      github: 'https://github.com/yourhandle/nexus-rag', // TODO: Replace
-      demoTitle: 'nexus-rag · graph',
-      previewImage: '/images/proj-5.webp',
-      previewAlt: 'Nexus RAG glowing crimson knowledge graph interface',
-      caseStudy: {
-        pathLabel: '05 / KNOWLEDGE GRAPH RAG',
-        problem:
-          'Flat chat interfaces hide how concepts connect across multiple research papers, making deep literature reviews slow and error-prone.',
-        whatIBuilt:
-          'Combined hybrid vector + keyword retrieval with automated entity extraction rendered as a navigable crimson-on-black node graph.',
-        role: 'Built the ingestion pipeline, graph layout logic, and citation viewer.',
-        results: [
-          'Side-by-side citations verify every synthesized paragraph against source text.',
-          'Smooth interactive exploration across hundreds of linked concepts.',
-          'Built as a reusable research sandbox for technical documentation.',
+          'Decoupled scorer evaluates only structured flags — never raw email text — keeping risk weights transparent and tunable in one place.',
+          'Produces structured PDF reports (summary, score, per-URL findings, and reasoning) from either CLI or desktop GUI.',
+          'Licensed under MIT with planned next steps documented for ML classification, batch mode, and SPF/DKIM/DMARC header checks.',
         ],
       },
     },

@@ -91,24 +91,14 @@ export function CaseStudyModal({
               </button>
             </div>
 
-            {/* Large Preview Media */}
-            <div className="mt-6 overflow-hidden rounded-2xl border border-cream/10 bg-ink aspect-[16/9]">
-              {project.previewVideo ? (
-                <video
-                  src={project.previewVideo}
-                  controls
-                  playsInline
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <img
-                  src={project.previewImage}
-                  alt={project.previewAlt}
-                  width={1280}
-                  height={800}
-                  className="h-full w-full object-cover"
-                />
-              )}
+            {/* Summary Strip (No stock image) */}
+            <div className="mt-6 rounded-2xl border border-cream/10 bg-ink/80 p-5 sm:p-6">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-fire mb-2">
+                Repository overview
+              </p>
+              <p className="text-sm sm:text-[15px] leading-relaxed text-cream/85">
+                {project.description}
+              </p>
             </div>
 
             {/* Two-Column Case Study Breakdown */}
@@ -125,7 +115,7 @@ export function CaseStudyModal({
 
                 <div>
                   <h4 className="font-mono text-[11px] uppercase tracking-[0.22em] text-fire mb-2.5">
-                    What I built
+                    What it does
                   </h4>
                   <p className="text-sm sm:text-[15px] leading-relaxed text-muted">
                     {project.caseStudy.whatIBuilt}
@@ -159,9 +149,27 @@ export function CaseStudyModal({
                   </div>
                 </div>
 
+                {project.caseStudy.architecture && (
+                  <div className="rounded-2xl border border-cream/10 bg-ink/70 p-5 sm:p-6">
+                    <h4 className="font-mono text-[11px] uppercase tracking-[0.22em] text-fire mb-3.5">
+                      Architecture &amp; files
+                    </h4>
+                    <ul className="space-y-2.5">
+                      {project.caseStudy.architecture.map((line, idx) => (
+                        <li
+                          key={idx}
+                          className="font-mono text-[11px] leading-relaxed text-cream/80"
+                        >
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
                 <div className="rounded-2xl border border-cream/10 bg-ink/70 p-5 sm:p-6">
                   <h4 className="font-mono text-[11px] uppercase tracking-[0.22em] text-fire mb-4">
-                    Results &amp; impact
+                    Highlights
                   </h4>
                   <ul className="space-y-3">
                     {project.caseStudy.results.map((res, idx) => (

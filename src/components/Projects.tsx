@@ -5,7 +5,7 @@ import {
   useScroll,
   useTransform,
 } from 'motion/react';
-import { ArrowUpRight, Github, Lock } from 'lucide-react';
+import { ArrowUpRight, Check, Github, Lock } from 'lucide-react';
 import { content, type Project } from '../data/content';
 import { Reveal, SectionLabel } from './ui';
 import { CaseStudyModal } from './CaseStudyModal';
@@ -80,10 +80,10 @@ function ProjectCard({
           />
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 p-6 sm:p-8 lg:p-10 items-center">
-          {/* Fake Browser Preview Window (Image on top on mobile, right on desktop) */}
-          <div className="order-1 lg:order-2 lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-cream/15 bg-ink shadow-[0_24px_55px_rgba(0,0,0,0.65)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 p-6 sm:p-8 lg:p-10 items-stretch">
+          {/* Structured GitHub Highlights Panel (No stock images) */}
+          <div className="order-2 lg:order-2 lg:col-span-6 flex">
+            <div className="flex w-full flex-col overflow-hidden rounded-2xl border border-cream/15 bg-ink shadow-[0_24px_55px_rgba(0,0,0,0.65)]">
               <div className="flex items-center justify-between border-b border-cream/10 bg-[#0d0a0a] px-4 py-2.5">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
                   <span className="h-2.5 w-2.5 rounded-full bg-[#e0222d]" />
@@ -96,32 +96,52 @@ function ProjectCard({
                 <span className="w-10" aria-hidden="true" />
               </div>
 
-              <div className="aspect-[16/10] w-full overflow-hidden bg-ink">
-                {project.previewVideo ? (
-                  <video
-                    src={project.previewVideo}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <img
-                    src={project.previewImage}
-                    alt={project.previewAlt}
-                    width={1280}
-                    height={800}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-                  />
+              <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-fire mb-4">
+                    Key capabilities · From GitHub
+                  </p>
+                  <ul className="space-y-3">
+                    {project.highlights.map((item, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-3 text-sm leading-relaxed text-cream/85"
+                      >
+                        <span className="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-fire/20 text-fire">
+                          <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {project.caseStudy.architecture && (
+                  <div className="mt-6 border-t border-cream/10 pt-4">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted mb-2.5">
+                      Repository modules
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.caseStudy.architecture.slice(0, 4).map((mod) => {
+                        const fileLabel = mod.split('—')[0].trim();
+                        return (
+                          <span
+                            key={fileLabel}
+                            className="rounded-md border border-cream/10 bg-ink-2 px-2.5 py-1 font-mono text-[10px] text-cream/75"
+                          >
+                            {fileLabel}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
                 )}
               </div>
             </div>
           </div>
 
           {/* Project Details Column */}
-          <div className="order-2 lg:order-1 lg:col-span-6 flex flex-col items-start">
+          <div className="order-1 lg:order-1 lg:col-span-6 flex flex-col items-start justify-center">
             <div className="flex w-full items-center justify-between gap-3">
               <span className="inline-flex items-center rounded-full bg-fire px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cream">
                 {project.badge}

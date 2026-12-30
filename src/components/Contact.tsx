@@ -85,9 +85,9 @@ export function Contact() {
     const serviceId =
       (import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined) ||
       'service_3no5gxt';
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as
-      | string
-      | undefined;
+    const templateId =
+      (import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined) ||
+      'template_23iv34s';
     const publicKey =
       (import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string | undefined) ||
       'lZDEetoHNoRi5Ipfr';

@@ -104,7 +104,7 @@ export function Journey() {
               {content.journeyItems.map((item) => (
                 <article
                   key={item.index}
-                  className="relative flex w-[300px] sm:w-[390px] lg:w-[420px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl bg-ink p-7 sm:p-8 text-cream shadow-[0_20px_50px_rgba(6,5,5,0.22)] min-h-[340px] sm:min-h-[370px]"
+                  className="relative flex w-[84vw] max-w-[360px] sm:w-[390px] lg:w-[420px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl bg-ink p-6 sm:p-8 text-cream shadow-[0_20px_50px_rgba(6,5,5,0.22)] min-h-[320px] sm:min-h-[370px]"
                 >
                   {/* Decorative corner index number */}
                   <span
@@ -138,7 +138,7 @@ export function Journey() {
               ))}
 
               {/* Activities Summary Card (Strictly from resume — Paper style with ink border) */}
-              <article className="relative flex w-[300px] sm:w-[390px] lg:w-[420px] shrink-0 snap-start flex-col justify-between rounded-3xl border-2 border-ink/25 bg-paper p-7 sm:p-8 text-ink min-h-[340px] sm:min-h-[370px]">
+              <article className="relative flex w-[84vw] max-w-[360px] sm:w-[390px] lg:w-[420px] shrink-0 snap-start flex-col justify-between rounded-3xl border-2 border-ink/25 bg-paper p-6 sm:p-8 text-ink min-h-[320px] sm:min-h-[370px]">
                 <div>
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/75">
                     <span className="h-1.5 w-1.5 rounded-full bg-fire" aria-hidden="true" />

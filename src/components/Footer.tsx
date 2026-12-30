@@ -35,7 +35,7 @@ export function Footer() {
         className="pointer-events-none select-none overflow-hidden px-2 -mb-[0.16em]"
         aria-hidden="true"
       >
-        <p className="text-center font-display text-[clamp(4.2rem,20vw,20rem)] uppercase leading-[0.82] tracking-[-0.02em] text-cream/10 whitespace-nowrap">
+        <p className="text-center font-display text-[clamp(2.8rem,15.5vw,16rem)] uppercase leading-[0.82] tracking-[-0.02em] text-cream/10 whitespace-nowrap">
           {content.profile.fullName}
         </p>
       </div>

@@ -151,7 +151,7 @@ function ProjectCard({
               </span>
             </div>
 
-            <h3 className="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl uppercase leading-[0.9] text-cream">
+            <h3 className="mt-5 font-display text-[clamp(2rem,8.5vw,3.75rem)] uppercase leading-[0.92] text-cream break-words">
               {project.name}
             </h3>
 

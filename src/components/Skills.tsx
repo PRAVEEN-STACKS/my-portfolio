@@ -70,7 +70,7 @@ export function Skills() {
                       {group.index}
                     </span>
                     <span
-                      className={`font-display text-3xl sm:text-5xl md:text-6xl uppercase leading-none transition-colors duration-300 truncate ${
+                      className={`font-display text-2xl sm:text-5xl md:text-6xl uppercase leading-[0.96] transition-colors duration-300 break-words ${
                         isOpen
                           ? 'text-fire'
                           : 'text-cream group-hover:text-fire'

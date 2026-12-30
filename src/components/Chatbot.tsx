@@ -255,7 +255,7 @@ export function Chatbot() {
                 : { opacity: 0, y: 20, scale: 0.96 }
             }
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-5 right-5 z-[65] flex h-[480px] max-h-[82vh] w-[calc(100vw-2.5rem)] max-w-[380px] flex-col overflow-hidden rounded-3xl border border-cream/15 bg-ink-2 shadow-[0_28px_80px_rgba(0,0,0,0.85)]"
+            className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[65] flex h-[480px] max-h-[calc(100dvh-5.5rem)] w-[calc(100vw-2rem)] sm:w-[380px] flex-col overflow-hidden rounded-3xl border border-cream/15 bg-ink-2 shadow-[0_28px_80px_rgba(0,0,0,0.85)]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-cream/10 bg-ink/80 px-5 py-3.5">

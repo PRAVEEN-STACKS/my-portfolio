@@ -93,7 +93,7 @@ export function Hero() {
       </div>
 
       {/* Top corner mono labels under navbar */}
-      <div className="relative z-20 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12 flex items-start justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-cream/65">
+      <div className="relative z-20 mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-12 flex items-start justify-between gap-3 font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.2em] text-cream/65">
         <div className="flex flex-col gap-1">
           <span>{content.profile.cornerRoleLine1}</span>
           <span className="text-muted">{content.profile.cornerRoleLine2}</span>
@@ -112,12 +112,12 @@ export function Hero() {
       </div>
 
       {/* Main Hero Grid */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12 pt-6 pb-8 lg:py-0">
-        <div className="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-4 min-h-[560px] lg:min-h-[620px]">
+      <div className="relative z-10 mx-auto my-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-12 pt-5 pb-6 sm:pt-6 sm:pb-8 lg:py-0">
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 items-center gap-6 sm:gap-8 lg:gap-4 min-h-0 lg:min-h-[620px]">
           {/* Centered Portrait Slot (Desktop: layered behind text; Mobile: ordered between name and stats) */}
           <div
             id="portrait-slot"
-            className="order-2 lg:order-none lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 z-10 mx-auto w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[540px] h-[360px] sm:h-[460px] lg:h-[620px]"
+            className="order-2 lg:order-none lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 z-10 mx-auto w-full max-w-[300px] sm:max-w-[440px] lg:max-w-[540px] h-[300px] sm:h-[440px] lg:h-[620px]"
           >
             <Portrait
               src={content.profile.photoPath}
@@ -137,7 +137,7 @@ export function Hero() {
             <span className="font-script text-4xl sm:text-5xl text-cream/95 -mb-2 sm:-mb-3 ml-0.5 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)]">
               Hello, I&apos;m
             </span>
-            <h1 className="font-display text-[clamp(3.8rem,11vw,7.2rem)] uppercase leading-[0.86] tracking-[-0.015em] text-cream drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
+            <h1 className="font-display text-[clamp(3.2rem,13vw,7.2rem)] uppercase leading-[0.86] tracking-[-0.015em] text-cream drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
               <span className="block">{content.profile.firstName}</span>
               <span className="block">{content.profile.lastName}</span>
             </h1>
@@ -181,7 +181,7 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="w-full max-w-[300px]">
+            <div className="w-full lg:max-w-[300px]">
               <div className="flex items-start gap-3 pb-6 border-b border-cream/10">
                 <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cream/20 bg-ink-2/80 text-fire">
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -212,7 +212,7 @@ export function Hero() {
       </div>
 
       {/* Bottom Bar: Scroll Indicator + Social Icon Buttons */}
-      <div className="relative z-20 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12 flex items-end justify-between gap-4">
+      <div className="relative z-20 mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-12 flex flex-col-reverse sm:flex-row items-center sm:items-end justify-between gap-5 sm:gap-4">
         <div className="hidden sm:block w-[160px]" aria-hidden="true" />
 
         <button

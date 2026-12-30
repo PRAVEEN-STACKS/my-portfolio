@@ -84,12 +84,12 @@ export function Numbers() {
               delay: shouldReduceMotion ? 0 : idx * 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className={`group flex flex-col justify-between p-6 sm:p-7 lg:py-10 lg:px-6 transition-colors duration-300 hover:bg-ink-2/60 ${
+            className={`group flex flex-col justify-between p-5 sm:p-7 lg:py-10 lg:px-6 transition-colors duration-300 hover:bg-ink-2/60 ${
               idx !== content.numbers.length - 1
                 ? 'lg:border-r lg:border-cream/10'
                 : ''
             } ${
-              idx % 2 === 0 ? 'border-r border-cream/10 lg:border-r' : ''
+              idx % 2 === 0 && idx !== 4 ? 'border-r border-cream/10 lg:border-r' : ''
             } ${idx < 4 ? 'border-b border-cream/10 lg:border-b-0' : ''} ${
               idx === 4 ? 'col-span-2 lg:col-span-1' : ''
             }`}

@@ -69,7 +69,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12 py-24 sm:py-32"
+      className="relative mx-auto w-full max-w-[1360px] px-4 sm:px-8 lg:px-12 py-16 sm:py-24 lg:py-32"
     >
       <SectionLabel left="01 / ABOUT ME" right="THE PERSON BEHIND THE WORK" />
 
@@ -126,13 +126,15 @@ export function About() {
         </Reveal>
 
         <Reveal className="lg:col-span-6" delay={0.12}>
-          <div className="grid grid-cols-2 rounded-3xl border border-cream/10 bg-ink-2 overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 rounded-3xl border border-cream/10 bg-ink-2 overflow-hidden">
             {content.about.infoGrid.map((item, idx) => (
               <div
                 key={item.label}
-                className={`p-6 sm:p-7 transition-colors duration-300 hover:bg-cream/[0.02] ${
-                  idx % 2 === 0 ? 'border-r border-cream/10' : ''
-                } ${idx < 2 ? 'border-b border-cream/10' : ''}`}
+                className={`p-5 sm:p-7 transition-colors duration-300 hover:bg-cream/[0.02] ${
+                  idx % 2 === 0 ? 'sm:border-r sm:border-cream/10' : ''
+                } ${idx < 3 ? 'border-b border-cream/10' : ''} ${
+                  idx === 2 ? 'sm:border-b-0' : ''
+                }`}
               >
                 <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                   {item.label}

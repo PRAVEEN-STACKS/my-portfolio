@@ -2,20 +2,30 @@ import { type FormEvent, useState } from 'react';
 import {
   ArrowUpRight,
   Check,
+  CheckCircle2,
   Copy,
   Github,
   Instagram,
   Linkedin,
+  Loader2,
   Mail,
 } from 'lucide-react';
 import { content } from '../data/content';
 import { Reveal, SectionLabel } from './ui';
 
+type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState(''); // Honeypot
+  const [status, setStatus] = useState<FormStatus>('idle');
   const [error, setError] = useState('');
+  const [showMailtoFallback, setShowMailtoFallback] = useState(false);
 
   const handleCopy = async () => {
     try {
@@ -34,22 +44,84 @@ export function Contact() {
     window.setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `Portfolio enquiry from ${name.trim() || 'Visitor'}`
+    );
+    const body = encodeURIComponent(
+      `${message.trim()}\n\nReply to: ${email.trim()}`
+    );
+    return `mailto:${content.profile.email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
     const trimmedMessage = message.trim();
 
-    if (!trimmedName || !trimmedMessage) {
-      setError('Please enter both your name and a short message before sending.');
+    if (trimmedName.length < 2) {
+      setError('Please enter your name (at least 2 characters).');
+      setStatus('error');
+      return;
+    }
+
+    if (!EMAIL_RE.test(trimmedEmail)) {
+      setError('Please enter a valid email address so I can reply.');
+      setStatus('error');
+      return;
+    }
+
+    if (trimmedMessage.length < 10) {
+      setError('Please write a short message (at least 10 characters).');
+      setStatus('error');
       return;
     }
 
     setError('');
-    const subject = encodeURIComponent(
-      `Portfolio enquiry from ${trimmedName}`
-    );
-    const body = encodeURIComponent(trimmedMessage);
-    window.location.href = `mailto:${content.profile.email}?subject=${subject}&body=${body}`;
+    setShowMailtoFallback(false);
+    setStatus('submitting');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          website,
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+        fallback?: boolean;
+      };
+
+      if (!res.ok || !data.ok) {
+        setError(
+          data.error ||
+            'Could not send your message right now. Please try again or email me directly.'
+        );
+        setShowMailtoFallback(Boolean(data.fallback) || res.status >= 500 || res.status === 404);
+        setStatus('error');
+        return;
+      }
+
+      setStatus('success');
+      setName('');
+      setEmail('');
+      setMessage('');
+      setWebsite('');
+    } catch {
+      setError(
+        'Could not reach the email server right now. You can send it via your email app below.'
+      );
+      setShowMailtoFallback(true);
+      setStatus('error');
+    }
   };
 
   return (
@@ -171,75 +243,176 @@ export function Contact() {
           </div>
         </Reveal>
 
-        {/* Right: Mailto Form */}
+        {/* Right: Serverless Email API Form */}
         <Reveal className="lg:col-span-7" delay={0.12}>
-          <form onSubmit={handleSubmit} noValidate className="space-y-8">
-            <div>
-              <label
-                htmlFor="contact-name"
-                className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted mb-2"
-              >
-                Your name
-              </label>
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                value={name}
-                onChange={(e) => {
-                  setName(e.target.value);
-                  if (error) setError('');
-                }}
-                placeholder="Jane Doe"
-                required
-                className="w-full border-b border-cream/20 bg-transparent py-3 text-base sm:text-lg text-cream placeholder:text-cream/25 focus:border-fire focus:outline-none transition-colors"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="contact-message"
-                className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted mb-2"
-              >
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={4}
-                value={message}
-                onChange={(e) => {
-                  setMessage(e.target.value);
-                  if (error) setError('');
-                }}
-                placeholder="Tell me about your project, hackathon team, or opportunity..."
-                required
-                className="w-full resize-none border-b border-cream/20 bg-transparent py-3 text-base sm:text-lg text-cream placeholder:text-cream/25 focus:border-fire focus:outline-none transition-colors"
-              />
-            </div>
-
-            {error && (
-              <p
-                role="alert"
-                className="font-mono text-xs text-fire tracking-wide"
-              >
-                {error}
-              </p>
-            )}
-
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-              <p className="text-xs text-muted">
-                Opens your email app with the message ready to send.
-              </p>
+          {status === 'success' ? (
+            <div className="rounded-3xl border border-emerald-400/25 bg-ink-2 p-8 sm:p-10 space-y-5">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-300">
+                <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-emerald-300">
+                  Message delivered
+                </p>
+                <h3 className="mt-2 font-display text-3xl sm:text-4xl uppercase text-cream">
+                  Thanks for reaching out.
+                </h3>
+                <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+                  Your message has been sent directly to my inbox. I&apos;ll get
+                  back to you as soon as possible.
+                </p>
+              </div>
               <button
-                type="submit"
-                className="btn-primary !px-7 !py-3 font-mono text-xs uppercase tracking-[0.16em] shrink-0"
+                type="button"
+                onClick={() => setStatus('idle')}
+                className="btn-ghost font-mono text-xs uppercase tracking-[0.14em]"
               >
-                <span>Send message</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                Send another message
               </button>
             </div>
-          </form>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate className="space-y-8">
+              {/* Hidden honeypot field against spam bots */}
+              <div
+                className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+                aria-hidden="true"
+              >
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted mb-2"
+                  >
+                    Your name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (status === 'error') {
+                        setError('');
+                        setStatus('idle');
+                      }
+                    }}
+                    placeholder="Jane Doe"
+                    required
+                    disabled={status === 'submitting'}
+                    className="w-full border-b border-cream/20 bg-transparent py-3 text-base sm:text-lg text-cream placeholder:text-cream/25 focus:border-fire focus:outline-none transition-colors disabled:opacity-50"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted mb-2"
+                  >
+                    Your email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (status === 'error') {
+                        setError('');
+                        setStatus('idle');
+                      }
+                    }}
+                    placeholder="jane@example.com"
+                    required
+                    disabled={status === 'submitting'}
+                    className="w-full border-b border-cream/20 bg-transparent py-3 text-base sm:text-lg text-cream placeholder:text-cream/25 focus:border-fire focus:outline-none transition-colors disabled:opacity-50"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted mb-2"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={4}
+                  value={message}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (status === 'error') {
+                      setError('');
+                      setStatus('idle');
+                    }
+                  }}
+                  placeholder="Tell me about your project, hackathon team, or opportunity..."
+                  required
+                  disabled={status === 'submitting'}
+                  className="w-full resize-none border-b border-cream/20 bg-transparent py-3 text-base sm:text-lg text-cream placeholder:text-cream/25 focus:border-fire focus:outline-none transition-colors disabled:opacity-50"
+                />
+              </div>
+
+              {error && (
+                <div role="alert" className="space-y-2">
+                  <p className="font-mono text-xs text-fire tracking-wide">
+                    {error}
+                  </p>
+                  {showMailtoFallback && (
+                    <a
+                      href={buildMailtoHref()}
+                      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/85 underline underline-offset-4 hover:text-fire transition-colors"
+                    >
+                      <span>Open in email app instead</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <p className="text-xs text-muted">
+                  Sent securely straight to my inbox — no email app required.
+                </p>
+                <button
+                  type="submit"
+                  disabled={status === 'submitting'}
+                  className="btn-primary !px-7 !py-3 font-mono text-xs uppercase tracking-[0.16em] shrink-0 disabled:opacity-60 disabled:cursor-wait"
+                >
+                  {status === 'submitting' ? (
+                    <>
+                      <Loader2
+                        className="h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                      />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Send message</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          )}
         </Reveal>
       </div>
     </section>

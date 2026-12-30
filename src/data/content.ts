@@ -576,16 +576,15 @@ export const content = {
       years: '2026',
       title: 'SIH INTERNAL HACKATHON FINALIST',
       place: 'SIH',
-      detail: ' finishes.',
+
     },
     {
       index: '05',
       category: 'EXPERIENCE',
       years: 'June 2026',
       title: 'CYBERSECURITY INTERN',
-      place: 'SOftrate Technologies',
-      detail: 'Designed and deployed custom automation tools, dashboards, and MVP prototypes for early-stage teams.',
-    },
+      place: 'Softrate Technologies',
+    }
   ] as JourneyItem[],
 
   certifications: [

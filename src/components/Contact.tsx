@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from 'react';
+import emailjs from '@emailjs/browser';
 import {
   ArrowUpRight,
   Check,
@@ -80,44 +81,61 @@ export function Contact() {
 
     setError('');
     setShowMailtoFallback(false);
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID as
+      | string
+      | undefined;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as
+      | string
+      | undefined;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as
+      | string
+      | undefined;
+
+    // Honeypot check: quietly succeed without sending if bot fills hidden field
+    if (website.trim().length > 0) {
+      setStatus('success');
+      setName('');
+      setEmail('');
+      setMessage('');
+      setWebsite('');
+      return;
+    }
+
+    if (!serviceId || !templateId || !publicKey) {
+      setError(
+        'EmailJS is not configured yet. Add VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY in Vercel, or use your email app below.'
+      );
+      setShowMailtoFallback(true);
+      setStatus('error');
+      return;
+    }
+
     setStatus('submitting');
 
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: trimmedName,
-          email: trimmedEmail,
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: trimmedName,
+          from_email: trimmedEmail,
+          reply_to: trimmedEmail,
+          to_name: content.profile.fullName,
           message: trimmedMessage,
-          website,
-        }),
-      });
-
-      const data = (await res.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
-        fallback?: boolean;
-      };
-
-      if (!res.ok || !data.ok) {
-        setError(
-          data.error ||
-            'Could not send your message right now. Please try again or email me directly.'
-        );
-        setShowMailtoFallback(Boolean(data.fallback) || res.status >= 500 || res.status === 404);
-        setStatus('error');
-        return;
-      }
+        },
+        { publicKey }
+      );
 
       setStatus('success');
       setName('');
       setEmail('');
       setMessage('');
       setWebsite('');
-    } catch {
+    } catch (err) {
+      console.error('EmailJS send failed:', err);
       setError(
-        'Could not reach the email server right now. You can send it via your email app below.'
+        'Could not send your message right now. Please try again or use your email app below.'
       );
       setShowMailtoFallback(true);
       setStatus('error');
@@ -243,7 +261,7 @@ export function Contact() {
           </div>
         </Reveal>
 
-        {/* Right: Serverless Email API Form */}
+        {/* Right: EmailJS Contact Form */}
         <Reveal className="lg:col-span-7" delay={0.12}>
           {status === 'success' ? (
             <div className="rounded-3xl border border-emerald-400/25 bg-ink-2 p-8 sm:p-10 space-y-5">

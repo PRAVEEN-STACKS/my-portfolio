@@ -82,9 +82,9 @@ export function Contact() {
     setError('');
     setShowMailtoFallback(false);
 
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID as
-      | string
-      | undefined;
+    const serviceId =
+      (import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined) ||
+      'service_3no5gxt';
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as
       | string
       | undefined;

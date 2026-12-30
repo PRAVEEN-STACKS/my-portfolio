@@ -25,36 +25,45 @@ function getBotReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> {
   );
   if (matchedProject) {
     return {
-      text: `${matchedProject.name} (${matchedProject.badge}) — ${matchedProject.subtitle}. ${matchedProject.description}`,
+      text: `${matchedProject.name} (${matchedProject.badge}) — ${matchedProject.description}`,
       link: { label: 'Open Projects', href: '#projects' },
     };
   }
 
   if (
-    q.includes('hackathon') ||
-    q.includes('win') ||
-    q.includes('award') ||
-    q.includes('prize') ||
-    q.includes('achievement')
+    q.includes('experience') ||
+    q.includes('intern') ||
+    q.includes('softrate') ||
+    q.includes('work')
   ) {
-    const summary = content.achievements
-      .map((a) => `${a.rank} — ${a.title} (${a.date})`)
-      .join('; ');
     return {
-      text: `Key wins: ${summary}. Click any card to view photos and certificates.`,
-      link: { label: 'View Achievements', href: '#achievements' },
+      text: 'Cyber Security Intern at Softrate Technologies Private Limited (Jun 2026, Chennai). Developed a phishing email analysis application examining content, sender identity, and URLs with NLP-based entity recognition, pattern matching, and weighted risk scoring.',
+      link: { label: 'View Journey', href: '#journey' },
     };
   }
 
   if (
-    q.includes('project') ||
-    q.includes('built') ||
-    q.includes('work') ||
-    q.includes('portfolio')
+    q.includes('activity') ||
+    q.includes('activities') ||
+    q.includes('hackathon') ||
+    q.includes('volunteer') ||
+    q.includes('sih') ||
+    q.includes('quizaria') ||
+    q.includes('ieee')
   ) {
-    const list = content.projects.map((p) => p.name).join(', ');
+    const summary = content.activities
+      .map((a) => `${a.title} (${a.organization})`)
+      .join('; ');
     return {
-      text: `Here are the ${content.projects.length} featured projects: ${list}. Ask about any one by name for details!`,
+      text: `Activities: ${summary}. Volunteer: Event Co-ordinator at Quizaria (Sep 2025) and Intemstellar, IEEE TEMS Technical Symposium (2026).`,
+      link: { label: 'View Activities', href: '#achievements' },
+    };
+  }
+
+  if (q.includes('project') || q.includes('built') || q.includes('freight') || q.includes('phishing')) {
+    const list = content.projects.map((p) => p.name).join(' and ');
+    return {
+      text: `Resume projects: ${list}. Ask about either one for details!`,
       link: { label: 'Jump to Projects', href: '#projects' },
     };
   }
@@ -66,9 +75,8 @@ function getBotReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> {
     q.includes('language') ||
     q.includes('tool')
   ) {
-    const areas = content.skillGroups.map((g) => g.name).join(', ');
     return {
-      text: `Core areas: ${areas}. Top tools include Python, PyTorch, DistilBERT, FastAPI, React, TypeScript, and Three.js.`,
+      text: 'Languages: Python, Java, SQL. Frameworks & Libraries: React.js, Tailwind CSS, Pandas, FastAPI. Database Concepts: DML, triggers, grants, views. Tools & Platforms: Git, GitHub, Linux.',
       link: { label: 'Explore Skills', href: '#skills' },
     };
   }
@@ -90,12 +98,13 @@ function getBotReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> {
   if (
     q.includes('contact') ||
     q.includes('email') ||
+    q.includes('phone') ||
     q.includes('hire') ||
     q.includes('reach') ||
     q.includes('mail')
   ) {
     return {
-      text: `You can reach ${content.profile.fullName} directly at ${content.profile.email} or use the contact form below.`,
+      text: `Reach ${content.profile.fullName} at ${content.profile.email} or ${content.profile.phone} (${content.profile.city}).`,
       link: {
         label: 'Write an email',
         href: `mailto:${content.profile.email}`,
@@ -113,7 +122,7 @@ function getBotReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> {
     q.includes('intro')
   ) {
     return {
-      text: `${content.profile.fullName} is a ${content.profile.role} based in ${content.profile.city}. ${content.profile.tagline}`,
+      text: `${content.profile.fullName} — ${content.about.paragraph}`,
       link: { label: 'Read About', href: '#about' },
     };
   }

@@ -17,7 +17,7 @@ export function Footer() {
       <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
         <p>
           &copy; {content.profile.year} {content.profile.fullName} · Built with
-          React + Three.js
+          React + Vite
         </p>
 
         <button

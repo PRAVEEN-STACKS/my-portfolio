@@ -137,28 +137,28 @@ export function Journey() {
                 </article>
               ))}
 
-              {/* Certifications Card (Paper style with ink border) */}
+              {/* Activities Summary Card (Strictly from resume — Paper style with ink border) */}
               <article className="relative flex w-[300px] sm:w-[390px] lg:w-[420px] shrink-0 snap-start flex-col justify-between rounded-3xl border-2 border-ink/25 bg-paper p-7 sm:p-8 text-ink min-h-[340px] sm:min-h-[370px]">
                 <div>
                   <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-ink/75">
                     <span className="h-1.5 w-1.5 rounded-full bg-fire" aria-hidden="true" />
-                    CERTIFICATIONS
+                    ACTIVITIES
                   </span>
                   <h3 className="mt-3 font-display text-3xl sm:text-[2.15rem] uppercase leading-none text-ink">
-                    VERIFIED LEARNING.
+                    EVENTS &amp; HACKATHONS.
                   </h3>
                 </div>
 
                 <ul className="mt-6 space-y-3">
-                  {content.certifications.map((cert, idx) => (
+                  {content.activities.map((activity) => (
                     <li
-                      key={idx}
+                      key={activity.index}
                       className="flex items-start gap-3 text-sm font-medium leading-snug text-ink/85"
                     >
                       <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-fire text-cream">
                         <Check className="h-2.5 w-2.5" aria-hidden="true" />
                       </span>
-                      <span>{cert}</span>
+                      <span>{activity.title}</span>
                     </li>
                   ))}
                 </ul>

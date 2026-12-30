@@ -1,12 +1,10 @@
 /**
- * SINGLE SOURCE OF TRUTH — All portfolio copy, links, metrics, and media paths live here.
- * TODO: Replace placeholder details marked with TODO comments with your own real info.
+ * SINGLE SOURCE OF TRUTH — Populated strictly from Praveen Suresh's resume.
  */
 
 export interface SocialLinks {
   linkedin: string;
   github: string;
-  instagram: string;
   email: string;
 }
 
@@ -36,23 +34,20 @@ export interface StoryStep {
   word: string;
   label: string;
   line: string;
-  images: string[];
 }
 
-export interface AchievementPhoto {
-  src: string;
-  caption: string;
-  alt: string;
-}
-
-export interface Achievement {
-  id: string;
-  rank: string;
-  date: string;
+export interface ActivityItem {
+  index: string;
+  badge: string;
   title: string;
-  venue: string;
-  shortLine: string;
-  photos: AchievementPhoto[];
+  organization: string;
+}
+
+export interface VolunteerItem {
+  index: string;
+  role: string;
+  period: string;
+  detail: string;
 }
 
 export interface ProjectCaseStudy {
@@ -99,15 +94,9 @@ export interface ProcessStep {
   description: string;
 }
 
-export interface CommunityItem {
-  index: string;
-  title: string;
-  detail: string;
-}
-
 export interface JourneyItem {
   index: string;
-  category: 'EDUCATION' | 'LEADERSHIP' | 'EXPERIENCE' | 'HACKATHONS' | 'CREATOR';
+  category: 'EDUCATION' | 'EXPERIENCE' | 'VOLUNTEER' | 'PROJECT' | 'ACTIVITY';
   years: string;
   title: string;
   place: string;
@@ -116,91 +105,90 @@ export interface JourneyItem {
 
 export const content = {
   profile: {
-    // TODO: Replace with your real name, initials, role, city, and email
     firstName: 'PRAVEEN',
-    lastName: 'J SU',
-    fullName: 'PRAVEEN J SU',
-    initials: 'PJ.',
-    aiName: 'PJ.AI',
+    lastName: 'SURESH',
+    fullName: 'PRAVEEN SURESH',
+    initials: 'PS.',
+    aiName: 'PS.AI',
     heroWord: 'DEVELOPER',
-    cornerRoleLine1: 'AI/ML BUILDER',
-    cornerRoleLine2: 'DATA SCIENCE STUDENT',
-    role: 'AI/ML Builder & Data Science Student',
+    cornerRoleLine1: 'B.TECH CSBS STUDENT',
+    cornerRoleLine2: 'CYBERSECURITY · ANALYTICS',
+    role: 'Pre-Final-Year B.Tech Computer Science & Business Systems Student',
     city: 'Chennai, India',
     timezone: 'Asia/Kolkata',
     timezoneShort: 'IST',
-    year: '2027',
+    year: '2026',
     tagline:
-      'I build AI products that solve real problems — from fine-tuned models and fast APIs to clean, shippable interfaces.',
-    rightColumnLead: 'Turning ideas into intelligent, useful products.',
-    availability: 'HACKATHON TEAMS · AI/ML PROJECTS · COLLABORATIONS',
-    email: 'praveenjsuresh@gmail.com', // TODO: Replace with your email
-    photoPath: '/images/me-cutout.webp', // TODO: Replace public/images/me-cutout.webp with your cutout photo
+      'Experience developing applications in cybersecurity and freight analytics. Skilled in Python, Java, and SQL, from design through testing.',
+    rightColumnLead:
+      'Debugging, problem-solving, and software development from design through testing.',
+    availability: 'OPEN TO INTERNSHIPS · SOFTWARE & CYBERSECURITY ROLES',
+    email: 'pr4veenjsuresh@gmail.com',
+    phone: '+91 9840356526',
+    photoPath: '/images/me-cutout.webp',
     socials: {
-      linkedin: 'https://www.linkedin.com/in/praveen-j-su-a87371315/', // TODO: Replace
-      github: 'https://github.com/PRAVEEN-STACKS', // TODO: Replace
-      instagram: 'https://instagram.com/pr4vnn_', // TODO: Replace
-      email: 'mailto:praveenjsuresh@gmail.com', // TODO: Replace
+      linkedin: 'https://www.linkedin.com/in/praveen-j-su-a87371315/',
+      github: 'https://github.com/PRAVEEN-STACKS',
+      email: 'mailto:pr4veenjsuresh@gmail.com',
     } as SocialLinks,
   },
 
   heroStats: [
-    { value: 'TOP 10', label: 'Agentic AI\nHackathon\nFinalist' },
-    { value: '2ND', label: 'Runner-up\nIASF Innovation\nSummit 2026' },
-    { value: '1K+', label: 'LinkedIn\nCommunity\nFollowers' },
+    { value: 'TOP 40', label: 'SIH Internal\nHackathon\nFinalist' },
+    { value: '8.25', label: 'CGPA\nB.Tech CSBS\n2024 – 2028' },
+    { value: '2026', label: 'Cyber Security\nIntern · Softrate\nTechnologies' },
   ] as HeroStat[],
 
   marqueeItems: [
-    'AI/ML BUILDER',
-    'TOP 10 · AGENTIC AI HACKATHON',
-    'RUNNER-UP · IASF 2026',
-    'TOP 100 · GLOBAL AI CHALLENGE',
-    'CODE & COMMUNITY',
+    'PRAVEEN SURESH',
+    'B.TECH CSBS · CGPA 8.25',
+    'CYBER SECURITY INTERN · SOFTRATE TECHNOLOGIES',
+    'TOP 40 · SIH INTERNAL HACKATHON',
+    'PYTHON · JAVA · SQL · FASTAPI · REACT.JS',
   ],
 
   about: {
-    // Wrap words in *asterisks* to render them in italic Instrument Serif + fire red
     sentence:
-      'I design and engineer *intelligent* products that bridge *applied ML*, reliable backends, and *thoughtful* human interfaces.',
+      'Pre-final-year B.Tech Computer Science and Business Systems student building applications in *cybersecurity* and *freight* *analytics*.',
     paragraph:
-      'I am a computer science and data science builder focused on taking messy, high-stakes problems from raw research to live demos. Whether fine-tuning a transformer for scam detection, shipping a real-time analytics API, or mentoring students through tough coding concepts, I care most about software that actually works in people’s hands.',
+      'Skilled in Python, Java, and SQL, with a foundation in debugging, problem-solving, and software development from design through testing.',
     infoGrid: [
-      { label: 'BASED IN', value: 'Chennai, India' }, // TODO: Update
-      { label: 'STUDYING', value: 'B.Tech · Computer Science and Business Systems' }, // TODO: Update
-      { label: 'LANGUAGES', value: 'English, Tamil' }, // TODO: Update
-      { label: 'CGPA', value: '8.25 / 10' }, // TODO: Update
+      { label: 'BASED IN', value: 'Chennai, India' },
+      { label: 'STUDYING', value: 'B.Tech · CSBS (2024–2028)' },
+      { label: 'COLLEGE', value: 'Sri Sai Ram Engineering College' },
+      { label: 'CGPA', value: '8.25' },
     ] as AboutInfoItem[],
   },
 
   numbers: [
     {
       index: '01',
-      value: 'TOP 10',
-      description: 'National Agentic AI Hackathon finalist out of hundreds of teams',
+      value: 'TOP 40',
+      description: 'Finalist at the SIH Internal Hackathon (Sri Sai Ram Engineering College)',
     },
     {
       index: '02',
-      value: 'RUNNER-UP',
-      description: 'Second place overall at IASF 2026 for applied safety AI',
-    },
-    {
-      index: '03',
-      value: 'TOP 100',
-      description: 'Shortlisted globally at the 2026 AI Builder Challenge',
-    },
-    {
-      index: '04',
-      value: '7K+',
-      numericTarget: 7,
-      suffix: 'K+',
-      description: 'Builders and students learning coding & AI through my content',
-    },
-    {
-      index: '05',
       value: '8.25',
       numericTarget: 8.25,
       decimals: 2,
-      description: 'Cumulative academic score across CS, ML, and data systems',
+      description: 'CGPA in B.Tech Computer Science and Business Systems (2024 – 2028)',
+    },
+    {
+      index: '03',
+      value: '5',
+      numericTarget: 5,
+      description: 'Hackathons, ideathons, and technical events participated in',
+    },
+    {
+      index: '04',
+      value: '2',
+      numericTarget: 2,
+      description: 'Volunteer roles across Quizaria and IEEE TEMS Technical Symposium',
+    },
+    {
+      index: '05',
+      value: '2026',
+      description: 'Cyber Security Intern at Softrate Technologies Private Limited',
     },
   ] as NumberStat[],
 
@@ -209,223 +197,140 @@ export const content = {
       id: 'think',
       index: '01',
       word: 'THINK',
-      label: '01 / START WITH THE PROBLEM',
-      line: 'Manual IT tracking, phishing emails, and user workflows that deserve automation. Real problems first.',
-      images: [
-        '/images/ach-3.webp',
-        '/images/ach-1.webp',
-        '/images/ach-2.webp',
-        '/images/ach-3.webp',
-      ],
+      label: '01 / PROBLEM-SOLVING',
+      line: 'Examining real threats and procurement challenges — phishing emails, sender spoofing, and bulk freight volatility.',
     },
     {
       id: 'build',
       index: '02',
       word: 'BUILD',
-      label: '02 / MODEL, API, INTERFACE',
-      line: 'Architect the backend, design the database, ship the interface: Python, Flask, MySQL, spaCy, React, TypeScript.',
-      images: [
-        '/images/ach-1.webp',
-        '/images/ach-3.webp',
-        '/images/ach-2.webp',
-        '/images/ach-1.webp',
-      ],
+      label: '02 / DESIGN & DEVELOP',
+      line: 'Python, Java, SQL, FastAPI, React.js, Tailwind CSS, Pandas, and NLP-based entity recognition.',
     },
     {
       id: 'ship',
       index: '03',
       word: 'SHIP',
-      label: '03 / DEMO, TEST, PRESENT',
-      line: 'Document it clearly, publish to GitHub, and keep iterating on real feedback.',
-      images: [
-        '/images/ach-1.webp',
-        '/images/ach-2.webp',
-        '/images/ach-3.webp',
-        '/images/ach-1.webp',
-      ],
+      label: '03 / TEST & DELIVER',
+      line: 'Debugging, weighted risk scoring, PDF reporting, and decision-support prototypes built through testing.',
     },
   ] as StoryStep[],
 
-  achievementsSubtitle: 'Three hackathons, three standout results — built under tight clocks and judged live.',
+  activitiesSubtitle:
+    'Hackathons, ideathons, and volunteer roles listed on my resume.',
 
-  achievements: [
+  activities: [
     {
-      id: 'agentic-ai-2026',
-      rank: 'TOP 10',
-      date: 'MAR 2026',
-      title: 'Agentic AI National Hackathon',
-      venue: 'Bengaluru, India',
-      shortLine: 'Built a multi-agent workflow assistant that triages and verifies suspicious messages in real time.',
-      photos: [
-        {
-          src: '/images/ach-1.webp',
-          caption: 'Final pitch on the main auditorium stage — demonstrating live multi-agent triage.',
-          alt: 'Team presenting AI demo on stage at a dark auditorium',
-        },
-        {
-          src: '/images/ach-3.webp',
-          caption: 'Midnight sprint wiring FastAPI agent tools and streaming UI states.',
-          alt: 'Developers collaborating with laptops late at night during hackathon',
-        },
-        {
-          src: '/images/ach-2.webp',
-          caption: 'Finalist recognition awarded among the top 10 national teams.',
-          alt: 'Award trophy and certificate under warm crimson spotlight',
-        },
-      ],
+      index: '01',
+      badge: 'FINALIST',
+      title: 'Top 40 Finalist — SIH Internal Hackathon',
+      organization: 'Sri Sai Ram Engineering College',
     },
     {
-      id: 'iasf-2026',
-      rank: 'RUNNER-UP',
-      date: 'FEB 2026',
-      title: 'IASF Innovation Summit 2026',
-      venue: 'Mumbai, India',
-      shortLine: 'Awarded 2nd place for an AI-assisted online exam integrity and analytics platform.',
-      photos: [
-        {
-          src: '/images/ach-2.webp',
-          caption: 'Runner-up trophy from the IASF 2026 jury panel.',
-          alt: 'Sleek winner trophy on matte dark table',
-        },
-        {
-          src: '/images/ach-1.webp',
-          caption: 'Walkthrough of false-positive reduction metrics during the final demo.',
-          alt: 'Presenting AI solution to audience on dark stage',
-        },
-      ],
+      index: '02',
+      badge: 'HACKATHON',
+      title: 'VMedithon 3.0 Hackathon',
+      organization: 'Vellore Institute of Technology, Chennai',
     },
     {
-      id: 'global-ai-challenge',
-      rank: 'TOP 100',
-      date: 'JAN 2026',
-      title: 'Global AI Builder Challenge',
-      venue: 'Remote · International',
-      shortLine: 'Ranked in the top 100 submissions globally for a citation-backed study copilot.',
-      photos: [
-        {
-          src: '/images/ach-3.webp',
-          caption: 'Collaborating across timezones to ship evaluation benchmarks before deadline.',
-          alt: 'Developers working together at laptops in dark lit room',
-        },
-      ],
+      index: '03',
+      badge: 'HACKATHON',
+      title: 'Build2gether AI – SDG Hackathon',
+      organization: 'Sri Sai Ram Engineering College',
     },
-  ] as Achievement[],
+    {
+      index: '04',
+      badge: 'IDEATHON',
+      title: "Resonance '25 – Ideathon",
+      organization: 'Rajalakshmi Engineering College',
+    },
+    {
+      index: '05',
+      badge: 'EVENT',
+      title: "Zorphix '25 – Thesis Precized Event",
+      organization: 'Chennai Institute of Technology',
+    },
+  ] as ActivityItem[],
+
+  volunteerExperience: [
+    {
+      index: '01',
+      role: 'Event Co-ordinator, Quizaria',
+      period: 'Sep 2025',
+      detail: 'Managed the Online Technical Quiz event.',
+    },
+    {
+      index: '02',
+      role: 'Volunteer, Intemstellar — IEEE TEMS Technical Symposium',
+      period: '2026',
+      detail: 'Volunteered in Intemstellar, IEEE TEMS Technical Symposium.',
+    },
+  ] as VolunteerItem[],
 
   projectsSubtitle:
-    'Selected open-source builds directly from my GitHub repositories — documented with real architecture and features.',
-  projectsMeta: '3 PROJECTS · GITHUB',
+    'Projects featured on my resume — documented strictly with verified details.',
+  projectsMeta: '2 PROJECTS · GITHUB',
 
   projects: [
     {
-      id: 'automated-it-helpdesk',
+      id: 'freight-forecasting',
       index: '01',
-      badge: 'FULL-STACK · PYTHON',
-      name: 'AUTOMATED IT HELPDESK',
-      subtitle: 'IT Helpdesk Ticket Management System',
+      badge: 'SEP 2026 · ANALYTICS',
+      name: 'FREIGHT FORECASTING & VESSEL CHARTERING',
+      subtitle: 'Decision-Support Prototype for Bulk Freight Procurement',
       description:
-        'A full-stack web-based IT support ticketing system built for small organizations to manage IT complaints efficiently — replacing manual email and spreadsheet tracking with an automated, role-based workflow.',
-      tech: ['Python', 'Flask 3.0', 'MySQL / MariaDB', 'HTML / CSS', 'Jinja2', 'Werkzeug'],
-      github: 'https://github.com/PRAVEEN-STACKS/Automated-IT-Helpdesk',
-      demoTitle: 'automated-it-helpdesk · repo',
+        'Developed a decision-support prototype using Python, FastAPI, React, and synthetic market data for bulk freight procurement.',
+      tech: ['Python', 'FastAPI', 'React', 'GARCH', "Holt's Smoothing"],
+      github: 'https://github.com/PRAVEEN-STACKS',
+      demoTitle: 'freight-forecasting · sep 2026',
       highlights: [
-        'User authentication with Werkzeug password hashing and Flask session management',
-        'Keyword-based auto-responses for network, password, hardware, software, and email tickets',
-        'Real-time status workflow (Open → In Progress → Resolved → Closed) with comments thread',
-        'Role-based User & Admin dashboards with priority, status, and category filters plus staff assignment',
+        'Decision-support prototype built for bulk freight procurement using synthetic market data',
+        'Applied GARCH to estimate freight volatility',
+        "Applied Holt's exponential smoothing to estimate freight trends",
+        'Supports vessel and contract recommendations through Python, FastAPI, and React',
       ],
       caseStudy: {
-        pathLabel: '01 / IT SUPPORT TICKETING SYSTEM',
+        pathLabel: '01 / FREIGHT ANALYTICS PROTOTYPE',
         problem:
-          'Small IT teams often struggle to track and manage employee complaints manually through emails or spreadsheets, leading to missed follow-ups and slow turnaround.',
+          'Bulk freight procurement decisions depend on tracking both market volatility and freight rate trends.',
         whatIBuilt:
-          'A structured Flask and MySQL/MariaDB ticketing platform where employees submit and track tickets, receive instant keyword-matched auto-responses, and communicate in per-ticket comment threads while IT admins filter, assign, and resolve issues from a central dashboard.',
-        architecture: [
-          'app.py — Flask backend handling authentication, routes, ticket lifecycle, and keyword auto-responses',
-          'schema.sql — MySQL/MariaDB database schema with seed data',
-          'templates/ — Jinja2 views (login, register, dashboard, submit, ticket detail, admin panel)',
-          'static/ — Dark-theme stylesheet and client-side flash message handling',
-        ],
-        role: 'Built and published the full-stack repository including Flask backend, database schema, role-based templates, and documentation.',
+          "Developed a decision-support prototype using Python, FastAPI, React, and synthetic market data, applying GARCH and Holt's exponential smoothing to estimate freight volatility and trends for vessel and contract recommendations.",
+        role: 'Developed the prototype using Python, FastAPI, React, and statistical forecasting models.',
         results: [
-          'Instant automated replies mapped to common issue keywords (network, password, hardware, software, email) with a 4-hour default SLA message.',
-          'Role-separated User and Admin dashboards with ticket assignment and multi-criteria filtering.',
-          'Hashed passwords via Werkzeug and session-managed authentication.',
+          'Estimated freight volatility using GARCH modeling on synthetic market data.',
+          "Captured freight trends using Holt's exponential smoothing.",
+          'Delivered vessel and contract recommendations via a FastAPI and React decision-support interface.',
         ],
       },
     },
     {
-      id: 'numo-ai',
+      id: 'phishing-email-detection',
       index: '02',
-      badge: 'TYPESCRIPT · REACT',
-      name: 'NUMO.AI',
-      subtitle: 'Talent, Job Board & Skill Assessment Platform',
+      badge: 'JUN 2026 · CYBERSECURITY',
+      name: 'PHISHING EMAIL DETECTION TOOL',
+      subtitle: 'Python Desktop Analyzer with Weighted Risk Reports',
       description:
-        'A TypeScript and React web application structured around feature modules for authentication, dashboards, job listings, job posting, user profiles, and skill assessments — backed by Supabase and React Query.',
-      tech: ['TypeScript', 'React 18', 'Vite', 'Tailwind CSS', 'Supabase', 'React Query', 'Radix UI'],
-      github: 'https://github.com/PRAVEEN-STACKS/numo.ai',
-      demoTitle: 'numo.ai · repo',
-      highlights: [
-        'Feature-based architecture: auth, dashboard, jobs, landing, and profile modules',
-        'Dedicated views for Job Board, Post Job, Skill Assessment, Profile, and Client Login',
-        'Built with Supabase client integration, React Router, TanStack Query, and Zod validation',
-        'Styled with Tailwind CSS, Radix UI primitives, Framer Motion transitions, and Recharts visualizations',
-      ],
-      caseStudy: {
-        pathLabel: '02 / WEB APPLICATION',
-        problem:
-          'This repository implements a unified front-end platform bringing together user onboarding, client access, skill assessments, and job board workflows in a single structured codebase.',
-        whatIBuilt:
-          'A modular Vite + React + TypeScript application organized into feature directories (auth, dashboard, jobs, landing, profile) with Supabase integration, client-side routing, form validation (react-hook-form + Zod), splash screen experience, and Vitest test configuration.',
-        architecture: [
-          'src/features/auth/ — Authentication page and flows (/auth)',
-          'src/features/dashboard/ — Main dashboard view (/dashboard)',
-          'src/features/jobs/ — Job Board (/jobs) and Post Job (/post-job) views',
-          'src/features/profile/ — User Profile (/profile) and Skill Assessment (/skill-assessment)',
-          'src/pages/ClientLogin.tsx — Dedicated client login route (/client-login)',
-        ],
-        role: 'Repository owner and contributor managing the TypeScript React codebase and deployment config (Netlify/Vite).',
-        results: [
-          'Clean route structure covering Landing, Auth, Client Login, Dashboard, Jobs, Post Job, Profile, and Skill Assessment.',
-          'Includes Vitest, ESLint, and TypeScript configuration for maintainable development.',
-          'Note: The GitHub README for numo.ai is currently empty — details above are drawn directly from its repository source, package.json, and routing.',
-        ],
-      },
-    },
-    {
-      id: 'phishing-email-analyzer',
-      index: '03',
-      badge: 'SECURITY · PYTHON',
-      name: 'PHISHING EMAIL DETECTION',
-      subtitle: 'Multi-Layer Email Analyzer & PDF Risk Reporter',
-      description:
-        'A Python analysis tool that inspects raw .eml or .txt files across three independent stages — content, URLs, and sender identity — combining weighted signals into a 0–100 risk score and a structured PDF report.',
-      tech: ['Python', 'spaCy', 'Regex', 'Pandas', 'ReportLab', 'Tkinter', 'chardet'],
+        'Built a Python desktop application to analyze email content, sender domains, and URLs for indicators such as brand impersonation and IP-based links.',
+      tech: ['Python', 'NLP / NER', 'Pattern Matching', 'PDF Reports'],
       github: 'https://github.com/PRAVEEN-STACKS/Phishing-Email-Analyzer',
-      demoTitle: 'phishing-email-analyzer · repo',
+      demoTitle: 'phishing-email-detection · jun 2026',
       highlights: [
-        'Three stateless analyzers running independently: content, URL, and sender identity',
-        'Weighted risk scorer bucketed into LOW, MEDIUM, or HIGH (0–100) — strong signals outweigh weak ones',
-        'spaCy NER entity extraction plus detection for typosquatting, IP URLs, obfuscation, and brand mismatch',
-        'Both CLI (main.py) and native Tkinter desktop GUI (gui.py) generating structured ReportLab PDF reports',
+        'Analyzes email content, sender domains, and URLs for potential phishing indicators',
+        'Detects indicators such as brand impersonation and IP-based links',
+        'Implements weighted risk classifications and generates PDF reports',
+        'Includes phishing and ordinary email examples in the GitHub repository',
       ],
       caseStudy: {
-        pathLabel: '03 / CYBERSECURITY ANALYZER',
+        pathLabel: '02 / CYBERSECURITY DESKTOP APP',
         problem:
-          'Single-heuristic spam filters either miss sophisticated impersonation or flag legitimate urgent emails without explaining why a message looks suspicious.',
+          'Evaluating suspicious emails requires checking content, sender identity/domains, and embedded URLs together for potential threats.',
         whatIBuilt:
-          'A modular, explainable Python pipeline that parses raw email headers and bodies, executes independent content, URL, and sender analyzers, aggregates categorized flags in a decoupled risk scorer, and compiles every finding into a readable phishing_report.pdf.',
-        architecture: [
-          'loader.py — Parses MIME headers/body and detects character encoding via chardet',
-          'content_analyzer.py — Urgency patterns, sensitive data requests, brand impersonation & spaCy NER',
-          'url_analyzer.py — Raw IP links, excessive subdomains, encoded obfuscation & suspicious TLDs',
-          'sender_analyzer.py — Typosquatted domains, free-email spoofing & brand-domain mismatch checks',
-          'risk_scorer.py → report_generator.py — Weighted flag scoring and styled ReportLab PDF export',
-        ],
-        role: 'Designed and implemented the modular analyzer pipeline, risk scoring weights, CLI, Tkinter GUI, and PDF reporting.',
+          'Built a Python desktop application that examines email content, sender domains, and URLs for indicators like brand impersonation and IP-based links, assigns weighted risk classifications, and exports structured PDF reports.',
+        role: 'Developed during the Cyber Security Internship period (Jun 2026) and published with phishing and ordinary email examples on GitHub.',
         results: [
-          'Decoupled scorer evaluates only structured flags — never raw email text — keeping risk weights transparent and tunable in one place.',
-          'Produces structured PDF reports (summary, score, per-URL findings, and reasoning) from either CLI or desktop GUI.',
-          'Licensed under MIT with planned next steps documented for ML classification, batch mode, and SPF/DKIM/DMARC header checks.',
+          'Examines email content, sender identity/domains, and URLs for threat indicators.',
+          'Implemented weighted risk classification to support threat assessment.',
+          'Generates PDF reports and includes phishing and ordinary email sample files in the GitHub repository.',
         ],
       },
     },
@@ -433,16 +338,10 @@ export const content = {
 
   education: [
     {
-      degree: 'B.Tech in Computer Science and Business Systems', // TODO: Update
-      years: '2024 — 2028',
-      college: 'Sri Sai Ram Engineering College, Chennai', // TODO: Update
-      score: 'CGPA: 8.25 / 10',
-    },
-    {
-      degree: 'Higher Secondary (Science · CS)', // TODO: Update
-      years: '2022 — 2024',
-      college: 'Holy Prince Matriculation Higher Secondary School, Chennai', // TODO: Update
-      score: 'Score: 89.17%',
+      degree: 'B.Tech – Computer Science and Business Systems',
+      years: '2024 — 2028 · Chennai',
+      college: 'Sri Sai Ram Engineering College',
+      score: 'CGPA: 8.25',
     },
   ] as EducationItem[],
 
@@ -450,163 +349,159 @@ export const content = {
     'Python',
     'Java',
     'SQL',
-    'PyTorch',
-    'Pandas',
-    'React',
+    'React.js',
     'Tailwind CSS',
-    'PostgreSQL',
-    'Docker',
+    'Pandas',
+    'FastAPI',
+    'DML',
+    'Triggers',
+    'Grants',
+    'Views',
     'Git',
-    'DSA',
-    'System Design',
+    'GitHub',
+    'Linux',
   ],
 
   skillGroups: [
     {
       index: '01',
-      name: 'Programming',
-      description: 'Clean, strongly-typed code across scripting, systems, and algorithmic problem solving.',
-      tools: ['Python', 'Java', 'C', 'SQL'],
+      name: 'Languages',
+      description: 'Core programming and query languages listed on my resume.',
+      tools: ['Python', 'Java', 'SQL'],
     },
     {
       index: '02',
-      name: 'AI / ML',
-      description: 'From classical modeling and fine-tuned transformers to production RAG and agent workflows.',
-      tools: ['PyTorch', 'Hugging Face', 'RAG'],
+      name: 'Frameworks & Libraries',
+      description: 'Web, API, and data libraries used across my projects.',
+      tools: ['React.js', 'Tailwind CSS', 'Pandas', 'FastAPI'],
     },
     {
       index: '03',
-      name: 'Data',
-      description: 'Exploratory analysis, feature engineering, evaluation pipelines, and clean visualizations.',
-      tools: ['Pandas'],
+      name: 'Database Concepts',
+      description: 'Relational database operations and access control fundamentals.',
+      tools: ['DML', 'Triggers', 'Grants', 'Views'],
     },
     {
       index: '04',
-      name: 'Web / Backend',
-      description: 'Fast APIs and responsive, motion-rich frontends engineered to feel crisp on every device.',
-      tools: ['React', 'Tailwind CSS', 'REST APIs'],
-    },
-    {
-      index: '05',
-      name: 'Tools',
-      description: 'Modern shipping workflow from notebooks and containers to automated CI/CD deploys.',
-      tools: ['Git & GitHub', 'Docker', 'Vercel', 'PostgreSQL', 'Linux CLI', 'Figma'],
-    },
-    {
-      index: '06',
-      name: 'CS Core',
-      description: 'Foundational theory that keeps models, APIs, and databases fast and reliable.',
-      tools: ['Data Structures & Algorithms', 'DBMS', 'Operating Systems', 'Computer Networks', 'OOP'],
+      name: 'Tools & Platforms',
+      description: 'Version control and operating system environment.',
+      tools: ['Git', 'GitHub', 'Linux'],
     },
   ] as SkillGroup[],
 
   ribbonSkills: [
     'PYTHON',
-    'MACHINE LEARNING',
-    'NLP',
-    'REACT',
-    'GENERATIVE AI',
-    'DOCKER',
-    'SYSTEM DESIGN',
+    'JAVA',
+    'SQL',
+    'REACT.JS',
+    'TAILWIND CSS',
+    'PANDAS',
+    'FASTAPI',
+    'GIT',
+    'GITHUB',
+    'LINUX',
   ],
 
   processSteps: [
     {
       index: '01',
-      title: 'UNDERSTAND',
-      description: 'Define the real user pain and measurable success metric before writing code.',
+      title: 'DESIGN',
+      description: 'Structure requirements across application logic, data, and UI.',
     },
     {
       index: '02',
       title: 'DATA',
-      description: 'Curate, clean, and audit datasets to remove leakage and real-world noise.',
+      description: 'Work with email samples, SQL schemas, and synthetic market data.',
     },
     {
       index: '03',
-      title: 'MODEL',
-      description: 'Establish fast baselines, iterate thoughtfully, and evaluate beyond raw accuracy.',
+      title: 'ANALYZE',
+      description: 'Apply NLP entity recognition, pattern matching, GARCH, and smoothing.',
     },
     {
       index: '04',
       title: 'BUILD',
-      description: 'Wrap inference in typed APIs and craft responsive interfaces people enjoy using.',
+      description: 'Develop applications with Python, FastAPI, React.js, and Tailwind CSS.',
     },
     {
       index: '05',
-      title: 'SHIP',
-      description: 'Deploy, instrument, demo live, and tighten edges from real user feedback.',
+      title: 'TEST',
+      description: 'Debug, validate against edge cases, and refine through testing.',
     },
   ] as ProcessStep[],
 
   quote: {
-    text: "Good AI isn't just accurate. It's useful to the people it's built for.",
-    signature: 'Praveen',
+    text: 'Foundation in debugging, problem-solving, and software development from design through testing.',
+    signature: 'Praveen Suresh',
   },
-
-
 
   journeyItems: [
     {
       index: '01',
       category: 'EDUCATION',
       years: '2024 — 2028',
-      title: 'B.TECH IN CS & BUSINESS SYSTEMS',
+      title: 'B.TECH – CS & BUSINESS SYSTEMS',
       place: 'Sri Sai Ram Engineering College, Chennai',
-      detail: 'Focused on computer science, business systems, AI/ML, and software architecture. Current CGPA: 8.25.',
+      detail: 'Pre-final-year student with a CGPA of 8.25.',
     },
     {
       index: '02',
-      category: 'CREATOR',
-      years: '2024 — PRESENT',
-      title: 'CONTENT CREATOR & MENTOR',
-      place: '@pr4vnn_',
-      detail: '',
+      category: 'VOLUNTEER',
+      years: 'SEP 2025',
+      title: 'EVENT CO-ORDINATOR, QUIZARIA',
+      place: 'Online Technical Quiz',
+      detail: 'Managed the Online Technical Quiz event.',
     },
     {
       index: '03',
-      category: 'LEADERSHIP',
-      years: '2025 — 2026',
-      title: 'MULTIMEDIA LEAD · IEEE',
-      place: 'IEEE TEMS Society',
-      detail: '',
+      category: 'VOLUNTEER',
+      years: '2026',
+      title: 'VOLUNTEER, INTEMSTELLAR',
+      place: 'IEEE TEMS Technical Symposium',
+      detail: 'Volunteered in Intemstellar, IEEE TEMS Technical Symposium (2026).',
     },
     {
       index: '04',
-      category: 'HACKATHONS',
-      years: '2026',
-      title: 'SIH INTERNAL HACKATHON FINALIST',
-      place: 'SIH',
-
+      category: 'EXPERIENCE',
+      years: 'JUN 2026',
+      title: 'CYBER SECURITY INTERN',
+      place: 'Softrate Technologies Private Limited · Chennai',
+      detail:
+        'Developed a phishing email analysis application examining email content, sender identity, and URLs with NLP-based entity recognition, pattern matching, and weighted risk scoring.',
     },
     {
       index: '05',
-      category: 'EXPERIENCE',
-      years: 'June 2026',
-      title: 'CYBERSECURITY INTERN',
-      place: 'Softrate Technologies',
-    }
+      category: 'PROJECT',
+      years: 'JUN 2026',
+      title: 'PHISHING EMAIL DETECTION TOOL',
+      place: 'Python Desktop App · GitHub',
+      detail:
+        'Analyzes email content, sender domains, and URLs for brand impersonation and IP-based links, producing weighted risk classifications and PDF reports.',
+    },
+    {
+      index: '06',
+      category: 'PROJECT',
+      years: 'SEP 2026',
+      title: 'FREIGHT FORECASTING SYSTEM',
+      place: 'Python · FastAPI · React',
+      detail:
+        "Decision-support prototype for bulk freight procurement using synthetic market data, GARCH, and Holt's exponential smoothing.",
+    },
   ] as JourneyItem[],
-
-  certifications: [
-    'Deep Learning Specialization — Coursera',
-    'AWS Certified Cloud Practitioner (Foundational)',
-    'SQL & Data Modeling — HackerRank Gold',
-    'Generative AI & LLM App Engineering Workshop',
-    'Full-Stack Web Development with React & FastAPI',
-  ],
 
   chatbot: {
     welcome:
-      "Hi! I'm PJ.AI, a small guide to Praveen J Su's work. Ask me anything about this portfolio — no API calls needed.",
+      "Hi! I'm PS.AI, a guide to Praveen Suresh's resume portfolio. Ask about experience, projects, skills, activities, or contact details.",
     quickReplies: [
-      'Hackathon wins',
+      'Experience',
       'Projects',
       'Skills',
+      'Activities',
       'Education',
       'How to contact',
     ],
     fallback:
-      "I only know what's on this page. Try asking about projects, hackathon wins, skills, education or how to get in touch.",
+      "I only know what's on Praveen's resume. Try asking about experience, projects, skills, activities, education, or contact details.",
   },
 };
 

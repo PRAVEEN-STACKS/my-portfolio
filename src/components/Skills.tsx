@@ -5,8 +5,8 @@ import { content } from '../data/content';
 import { Reveal, SectionLabel } from './ui';
 
 export function Skills() {
-  // Open the AI / ML row (index 1) by default as requested
-  const [openIdx, setOpenIdx] = useState<number>(1);
+  // Open the Languages row (index 0) by default
+  const [openIdx, setOpenIdx] = useState<number>(0);
   const shouldReduceMotion = useReducedMotion();
 
   const renderRibbonItems = (prefix: string) =>
@@ -32,7 +32,7 @@ export function Skills() {
       <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <SectionLabel
           left="06 / SKILLS"
-          right="LANGUAGES · ML · DATA · WEB · TOOLS"
+          right="LANGUAGES · FRAMEWORKS · DATABASES · TOOLS"
         />
 
         <div className="mt-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -44,12 +44,12 @@ export function Skills() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="max-w-sm text-sm sm:text-base text-muted lg:text-right">
-              Six areas, one toolkit. Open a row to see the tools inside.
+              Four areas from my resume. Open a row to see the tools inside.
             </p>
           </Reveal>
         </div>
 
-        {/* 6-row Accordion */}
+        {/* 4-row Accordion */}
         <div className="mt-14 border-t border-cream/10">
           {content.skillGroups.map((group, idx) => {
             const isOpen = openIdx === idx;

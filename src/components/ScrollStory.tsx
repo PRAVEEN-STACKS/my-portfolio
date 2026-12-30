@@ -25,49 +25,13 @@ export function ScrollStory() {
   });
 
   const barScale = useTransform(scrollYProgress, [0, 1], [0.05, 1]);
-  const parallaxUp = useTransform(scrollYProgress, [0, 1], [45, -55]);
-  const parallaxDown = useTransform(scrollYProgress, [0, 1], [-40, 50]);
-  const parallaxSlow = useTransform(scrollYProgress, [0, 1], [25, -25]);
-  const parallaxDeep = useTransform(scrollYProgress, [0, 1], [-30, 35]);
-
   const step = content.storySteps[activeIndex];
-
-  const cardConfigs = [
-    {
-      pos: 'left-[3%] top-[12%] sm:left-[5%] sm:top-[14%] lg:left-[6%] lg:top-[16%] w-[150px] sm:w-[210px] lg:w-[240px]',
-      rotate: '-7deg',
-      y: parallaxUp,
-      floatClass: 'animate-float-slow',
-      mobileShow: true,
-    },
-    {
-      pos: 'right-[3%] top-[14%] sm:right-[5%] sm:top-[16%] lg:right-[6%] lg:top-[18%] w-[145px] sm:w-[205px] lg:w-[235px]',
-      rotate: '6deg',
-      y: parallaxDown,
-      floatClass: 'animate-float-delayed',
-      mobileShow: false,
-    },
-    {
-      pos: 'left-[5%] bottom-[16%] sm:left-[8%] sm:bottom-[15%] lg:left-[9%] lg:bottom-[16%] w-[150px] sm:w-[200px] lg:w-[225px]',
-      rotate: '5deg',
-      y: parallaxSlow,
-      floatClass: 'animate-float-delayed',
-      mobileShow: false,
-    },
-    {
-      pos: 'right-[4%] bottom-[15%] sm:right-[7%] sm:bottom-[14%] lg:right-[8%] lg:bottom-[16%] w-[155px] sm:w-[215px] lg:w-[245px]',
-      rotate: '-6deg',
-      y: parallaxDeep,
-      floatClass: 'animate-float-slow',
-      mobileShow: true,
-    },
-  ];
 
   return (
     <section
       ref={sectionRef}
       aria-label="Think, Build, Ship workflow"
-      className="relative h-[260vh] sm:h-[300vh] w-full bg-ink"
+      className="relative h-[240vh] sm:h-[280vh] w-full bg-ink"
     >
       <div className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden px-5 sm:px-8">
         {/* Soft crimson background atmosphere */}
@@ -87,41 +51,6 @@ export function ScrollStory() {
         >
           <div className="h-full w-full rounded-full border border-dashed border-cream/[0.08] animate-slow-spin" />
         </div>
-
-        {/* 4 Floating Parallax Screenshot Cards (2 on mobile) */}
-        {cardConfigs.map((cfg, idx) => (
-          <motion.div
-            key={idx}
-            style={shouldReduceMotion ? { rotate: cfg.rotate } : { y: cfg.y, rotate: cfg.rotate }}
-            className={`pointer-events-none absolute z-10 ${cfg.pos} ${
-              cfg.mobileShow ? 'block' : 'hidden md:block'
-            }`}
-          >
-            <div
-              className={`overflow-hidden rounded-2xl border border-cream/15 bg-ink-2 shadow-[0_24px_55px_rgba(0,0,0,0.75)] ${cfg.floatClass}`}
-            >
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={`${step.id}-${idx}`}
-                  src={step.images[idx] ?? step.images[0]}
-                  alt=""
-                  width={480}
-                  height={300}
-                  loading="lazy"
-                  initial={
-                    shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 1.06 }
-                  }
-                  animate={{ opacity: 0.92, scale: 1 }}
-                  exit={
-                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }
-                  }
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="aspect-[16/10] w-full object-cover"
-                />
-              </AnimatePresence>
-            </div>
-          </motion.div>
-        ))}
 
         {/* Center Step Word */}
         <div className="relative z-20 flex flex-col items-center text-center max-w-4xl">
@@ -169,7 +98,7 @@ export function ScrollStory() {
               animate={{ opacity: 1, y: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
               transition={{ duration: 0.35 }}
-              className="mt-4 sm:mt-6 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed text-cream/85 px-2 drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]"
+              className="mt-4 sm:mt-6 max-w-xl text-sm sm:text-base md:text-lg leading-relaxed text-cream/85 px-2"
             >
               {step.line}
             </motion.p>

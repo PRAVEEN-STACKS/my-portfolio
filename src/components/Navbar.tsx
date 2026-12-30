@@ -5,7 +5,7 @@ import { content } from '../data/content';
 
 const NAV_LINKS = [
   { id: 'about', label: 'About' },
-  { id: 'achievements', label: 'Achievements' },
+  { id: 'achievements', label: 'Activities' },
   { id: 'projects', label: 'Projects' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },

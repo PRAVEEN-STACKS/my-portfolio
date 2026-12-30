@@ -4,7 +4,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   Github,
-  Instagram,
   Linkedin,
   Mail,
 } from 'lucide-react';
@@ -248,11 +247,6 @@ export function Hero() {
               href: content.profile.socials.github,
               label: 'GitHub',
               Icon: Github,
-            },
-            {
-              href: content.profile.socials.instagram,
-              label: 'Instagram',
-              Icon: Instagram,
             },
             {
               href: content.profile.socials.email,

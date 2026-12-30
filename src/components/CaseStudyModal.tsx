@@ -94,7 +94,7 @@ export function CaseStudyModal({
             {/* Summary Strip (No stock image) */}
             <div className="mt-6 rounded-2xl border border-cream/10 bg-ink/80 p-5 sm:p-6">
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-fire mb-2">
-                Repository overview
+                Project overview
               </p>
               <p className="text-sm sm:text-[15px] leading-relaxed text-cream/85">
                 {project.description}

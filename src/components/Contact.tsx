@@ -6,10 +6,10 @@ import {
   CheckCircle2,
   Copy,
   Github,
-  Instagram,
   Linkedin,
   Loader2,
   Mail,
+  Phone,
 } from 'lucide-react';
 import { content } from '../data/content';
 import { Reveal, SectionLabel } from './ui';
@@ -214,6 +214,19 @@ export function Contact() {
 
           <div>
             <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+              PHONE
+            </span>
+            <a
+              href={`tel:${content.profile.phone.replace(/\s+/g, '')}`}
+              className="mt-2 inline-flex items-center gap-2 text-lg text-cream hover:text-fire transition-colors"
+            >
+              <Phone className="h-4 w-4 text-fire" aria-hidden="true" />
+              <span>{content.profile.phone}</span>
+            </a>
+          </div>
+
+          <div>
+            <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
               LOCATION
             </span>
             <p className="mt-2 text-lg text-cream">{content.profile.city}</p>
@@ -234,11 +247,6 @@ export function Contact() {
                   href: content.profile.socials.github,
                   label: 'GitHub',
                   Icon: Github,
-                },
-                {
-                  href: content.profile.socials.instagram,
-                  label: 'Instagram',
-                  Icon: Instagram,
                 },
                 {
                   href: content.profile.socials.email,

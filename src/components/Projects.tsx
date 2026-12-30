@@ -99,7 +99,7 @@ function ProjectCard({
               <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-fire mb-4">
-                    Key capabilities · From GitHub
+                    Key highlights · From resume
                   </p>
                   <ul className="space-y-3">
                     {project.highlights.map((item, idx) => (
